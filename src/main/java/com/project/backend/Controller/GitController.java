@@ -47,5 +47,8 @@ public class GitController {
     {
         return gitService.saveGitDetails(body);
     }
-
+    @GetMapping("/")
+    public String home() {
+        return "Backend Running";
+    }
 }

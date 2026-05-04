@@ -12,43 +12,63 @@ import java.util.Optional;
 
 
 @RestController
-@CrossOrigin(origins = "https://repo-spec.vercel.app/")
-@RequestMapping("/api/v1")
+@CrossOrigin(origins = {"https://repo-spec.vercel.app/" ,"http://localhost:5173/"})
+
+@RequestMapping("/api/v1/repos")
 public class GitController {
 
     private final GitService gitService;
 
-    public GitController(GitService gitService) {
+    public GitController(GitService gitService)
+    {
         this.gitService = gitService;
     }
-    @GetMapping("/git")
-    public Page<GitDetails> getGitDetails(Pageable pageable){
-        return gitService.getGitDetails(pageable);
-    }
 
-    @GetMapping("/git/search")
-    public List<GitDetails> getGitDetailByName(@RequestParam String name){
-        System.out.println(name);
-        return gitService.getGitDetailByName(name);
-    }
-
-    @GetMapping("/git/search/{id}")
-    public GitDetails getGitDetailsById(@PathVariable Long id){
-        return gitService.findById(id);
-    }
-
-    @GetMapping("/git/language")
-    public List<GitDetails> getGitDetailsByLanguage(@RequestParam String language){
-        return gitService.findByLanguage(language);
-    }
-
-    @PostMapping("/git")
-    public SaveGit saveGitDetails(@RequestBody SaveGit body)
+    //1.Get All Repo In DataBase With pagination
+    @GetMapping
+    public Page<GitDetails> getAllRepo(Pageable pageable)
     {
-        return gitService.saveGitDetails(body);
+        return gitService.getAllRepo(pageable);
     }
-    @GetMapping("/")
-    public String home() {
-        return "Backend Running";
+
+
+    //2.Random Git Repos
+    @GetMapping("/random")
+    public List<GitDetails> getRandomRepo(){
+        return gitService.getRandomRepo();
+    }
+
+    //3.Get repo By Id
+    @GetMapping("/{id}")
+    public Optional<GitDetails> getRepoById(@PathVariable Long id)
+    {
+        return gitService.getRepoById(id);
+    }
+
+    //4.Unified Search Api
+    @GetMapping("/search")
+    public Page<GitDetails> searchRepos(
+            @RequestParam(required = false) String name,
+            @RequestParam(required = false) String language,
+            @RequestParam(required = false) Integer minStars,
+            @RequestParam(required = false) String createdAfter,
+            Pageable pageable
+    )
+    {
+        return gitService.searchRepos(name,language,minStars,createdAfter,pageable);
+    }
+
+    //5.Saving reposs
+    @PostMapping("/save")
+    public SaveGit saveRepo(@RequestBody SaveGit body)
+    {
+        return gitService.saveRepo(body);
+    }
+
+    //6.Backend Health Checkk
+    @GetMapping("/health")
+    public String healthCheck()
+    {
+        return "Backend Server Is Running Fine";
     }
 }

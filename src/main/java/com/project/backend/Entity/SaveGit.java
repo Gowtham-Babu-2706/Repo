@@ -35,20 +35,16 @@ public class SaveGit {
     // Main Language
     private String language;
 
-    // react, java, backend, portfolio
     @Column(columnDefinition = "TEXT")
     private String topics;
 
     // Optional Link
     private String homepage;
 
-    // Auto Time
-    @Column(name = "created_at")
-    private LocalDateTime createdAt;
-
     // Auto insert before save
     @PrePersist
     public void prePersist() {
-        this.createdAt = LocalDateTime.now();
+        // Auto Time
+        LocalDateTime createdAt = LocalDateTime.now();
     }
 }

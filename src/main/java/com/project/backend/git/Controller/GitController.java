@@ -1,8 +1,8 @@
-package com.project.backend.Controller;
+package com.project.backend.git.Controller;
 
-import com.project.backend.Entity.GitDetails;
-import com.project.backend.Entity.SaveGit;
-import com.project.backend.Service.GitService;
+import com.project.backend.git.Entity.GitDetails;
+import com.project.backend.git.Entity.SaveGit;
+import com.project.backend.git.Service.GitService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.*;
@@ -12,7 +12,7 @@ import java.util.Optional;
 
 
 @RestController
-@CrossOrigin(origins = {"https://repo-spec.vercel.app/" ,"http://localhost:5173/"})
+//@CrossOrigin(origins = {"https://repo-spec.vercel.app/" ,"http://localhost:5173/"})
 
 @RequestMapping("/api/v1/repos")
 public class GitController {

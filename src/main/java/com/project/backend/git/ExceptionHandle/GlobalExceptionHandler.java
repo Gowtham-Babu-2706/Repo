@@ -1,4 +1,4 @@
-package com.project.backend.ExceptionHandle;
+package com.project.backend.git.ExceptionHandle;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 

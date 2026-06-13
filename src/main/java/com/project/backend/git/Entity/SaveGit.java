@@ -1,5 +1,6 @@
-package com.project.backend.Entity;
+package com.project.backend.git.Entity;
 
+import com.project.backend.user.entity.User;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -47,4 +48,8 @@ public class SaveGit {
         // Auto Time
         LocalDateTime createdAt = LocalDateTime.now();
     }
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User user;
 }

@@ -1,4 +1,4 @@
-package com.project.backend.Entity;
+package com.project.backend.git.Entity;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -86,4 +86,6 @@ public class GitDetails {
 
     @Column(columnDefinition = "TEXT")
     private String item;
+
+
 }

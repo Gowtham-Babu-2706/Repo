@@ -1,10 +1,9 @@
-package com.project.backend.Service;
+package com.project.backend.git.Service;
 
-import com.project.backend.Entity.GitDetails;
-import com.project.backend.Entity.SaveGit;
-import com.project.backend.ExceptionHandle.ResourceNotFoundException;
-import com.project.backend.Repository.GitRepo;
-import com.project.backend.Repository.SaveRepo;
+import com.project.backend.git.Entity.GitDetails;
+import com.project.backend.git.Entity.SaveGit;
+import com.project.backend.git.Repository.GitRepo;
+import com.project.backend.git.Repository.SaveRepo;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;

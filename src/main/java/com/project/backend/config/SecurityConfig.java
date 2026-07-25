@@ -1,4 +1,4 @@
-package com.project.backend;
+package com.project.backend.config;
 
 import com.project.backend.OauthGithub.OAuthSuccessHandler;
 import com.project.backend.security.JwtAuthenticationFilter;
@@ -51,31 +51,24 @@ public class SecurityConfig {
         this.oAuthSuccessHandler = oAuthSuccessHandler;
     }
 
-    /** BCrypt is the industry-standard password hashing algorithm. Cost factor defaults to 10. */
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    /**
-     * Defines the security filter chain applied to all incoming HTTP requests.
-     *
-     * Filter order (relevant ones):
-     *   1. CORS pre-flight check
-     *   2. JwtAuthenticationFilter (custom) — validates Bearer token
-     *   3. UsernamePasswordAuthenticationFilter — not used (stateless), but our filter is before it
-     */
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http, OAuthSuccessHandler oAuthSuccessHandler) throws Exception {
         http
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-                .csrf(AbstractHttpConfigurer::disable) // CSRF not needed for stateless JWT APIs
+                .csrf(AbstractHttpConfigurer::disable) 
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/v3/auth/**").permitAll()       // login / register / me
-                        .requestMatchers("/oauth2/**").permitAll()             // GitHub OAuth flow
+                        .requestMatchers("/api/v3/auth/**").permitAll()      
+                        .requestMatchers("/api/v3/repo/public").permitAll()   
+                        .requestMatchers("/oauth2/**").permitAll()            
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
-                        .anyRequest().authenticated()                         // everything else needs JWT
+                        .anyRequest().authenticated()                         
                 )
                 .oauth2Login(auth -> auth.successHandler(oAuthSuccessHandler))
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
@@ -83,12 +76,6 @@ public class SecurityConfig {
         return http.build();
     }
 
-    /**
-     * CORS configuration applied globally to all routes.
-     *
-     * NOTE: Update allowedOrigins when deploying to production.
-     *       Using "*" for origins would break allowCredentials(true).
-     */
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();

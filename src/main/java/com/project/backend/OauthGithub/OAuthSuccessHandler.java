@@ -109,7 +109,7 @@ public class OAuthSuccessHandler extends SimpleUrlAuthenticationSuccessHandler {
         String jwt = jwtService.generateToken(user.getUsername());
 
         // Redirect to frontend with token + user info so AuthContext can hydrate without an extra /me call
-        String redirectUrl = "http://localhost:5173/login-success"
+        String redirectUrl = "https://repospec.vercel.app/login-success"
                 + "?token=" + URLEncoder.encode(jwt, StandardCharsets.UTF_8)
                 + "&id=" + user.getId()
                 + "&username=" + URLEncoder.encode(user.getUsername(), StandardCharsets.UTF_8)

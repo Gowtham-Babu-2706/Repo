@@ -1,6 +1,7 @@
 package com.project.backend.Repo;
 
 import com.project.backend.Comment.CommentEntity;
+import com.project.backend.Likes.LikeEntity;
 import com.project.backend.User.User;
 import jakarta.persistence.*;
 import lombok.*;
@@ -9,26 +10,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * Repo — JPA entity representing a GitHub repository saved to our database.
- *
- * Data sources:
- *   - Created manually by the user via POST /api/v3/repo
- *   - Synced from GitHub via POST /api/v3/github/sync (OAuthSuccessHandler / GitHub API)
- *
- * Key fields:
- *   githubId       — the numeric ID from GitHub's API (used to detect duplicates on sync)
- *   repoName       — short name as it appears in the UI (e.g. "my-project")
- *   name           — full name including owner (e.g. "alice/my-project")
- *   fullLink       — browser URL to the GitHub repo (https://github.com/alice/my-project)
- *   repositoryUrl  — Git clone URL (may be SSH or HTTPS)
- *   techStack      — freeform label or primary language set during manual creation
- *   readMe         — TEXT column storing raw README content (can be large)
- *
- * Relationships:
- *   ManyToOne → {@link User}           (user_id FK) — the owner
- *   OneToMany → {@link CommentEntity}  (repo_id FK) — comments on this repo
- */
+
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
@@ -84,4 +66,6 @@ public class Repo {
     @OneToMany(mappedBy = "repo", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<CommentEntity> commentEntityList;
 
+    @OneToMany(mappedBy = "repo")
+    private List<LikeEntity> likeEntityList;
 }

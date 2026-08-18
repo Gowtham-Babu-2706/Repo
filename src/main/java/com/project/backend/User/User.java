@@ -1,6 +1,7 @@
 package com.project.backend.User;
 
 import com.project.backend.Comment.CommentEntity;
+import com.project.backend.Likes.LikeEntity;
 import com.project.backend.Repo.Repo;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -34,4 +35,6 @@ public class User {
     @OneToMany(mappedBy = "user",cascade = CascadeType.ALL,orphanRemoval = true)
     private List<Repo> repoList;
 
+    @OneToMany(mappedBy = "user")
+    private List<LikeEntity> likeEntityList;
 }

@@ -17,29 +17,6 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.util.List;
 
-/**
- * SecurityConfig — Spring Security configuration for the RepoSpec backend.
- *
- * Auth strategy:
- *   - STATELESS sessions: no server-side session is created or used.
- *     Each request must carry a valid JWT in the Authorization header.
- *   - JWT processing is handled by {@link JwtAuthenticationFilter}, which runs
- *     before the default UsernamePasswordAuthenticationFilter.
- *
- * OAuth2:
- *   - GitHub login is enabled via spring-security-oauth2-client.
- *   - On success, {@link OAuthSuccessHandler} mints a JWT and redirects to the frontend.
- *
- * CORS:
- *   - Allowed origin: http://localhost:5173  (Vite dev server)
- *   - Credentials allowed so the browser can send the Authorization header.
- *   - In production, replace with the deployed frontend domain.
- *
- * Public routes (no JWT required):
- *   /api/v3/auth/**  — login, register, /me
- *   /oauth2/**       — GitHub OAuth callback
- *   Swagger UI paths — for API documentation browsing
- */
 @Configuration
 public class SecurityConfig {
 
@@ -56,19 +33,20 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
-
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http, OAuthSuccessHandler oAuthSuccessHandler) throws Exception {
         http
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-                .csrf(AbstractHttpConfigurer::disable) 
+                .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/v3/auth/**").permitAll()      
-                        .requestMatchers("/api/v3/repo/public").permitAll()   
-                        .requestMatchers("/oauth2/**").permitAll()            
+                        .requestMatchers("/api/v3/auth/**").permitAll()
+                        .requestMatchers("/api/v3/repo/public").permitAll()
+                        .requestMatchers("/api/v3/likes/getRepoLikes/**").permitAll()
+                        .requestMatchers("/api/v3/likes/status/**").permitAll()
+                        .requestMatchers("/oauth2/**").permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
-                        .anyRequest().authenticated()                         
+                        .anyRequest().authenticated()
                 )
                 .oauth2Login(auth -> auth.successHandler(oAuthSuccessHandler))
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
@@ -79,14 +57,13 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of("http://localhost:5173","https://repospec.vercel.app/","https://repospec.netlify.app/")); // Vite dev server
+        configuration.setAllowedOrigins(List.of("http://localhost:5173", "https://repospec.vercel.app/", "https://repospec.netlify.app/"));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("*"));
-        configuration.setAllowCredentials(true); // needed for Authorization header
+        configuration.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);
         return source;
     }
 }
-

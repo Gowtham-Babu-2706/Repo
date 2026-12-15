@@ -1,11 +1,13 @@
 package com.project.backend.Comment;
 
+import com.project.backend.CommentReply.CommentReplyEntity;
 import com.project.backend.Repo.Repo;
 import com.project.backend.User.User;
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -53,6 +55,9 @@ public class CommentEntity {
     @ManyToOne
     @JoinColumn(name = "repo_id")
     private Repo repo;
+
+    @OneToMany(mappedBy = "comment",cascade = CascadeType.ALL)
+    private List<CommentReplyEntity> commentReplyEntityList;
 
     /** Timestamp set automatically on first persist — never updated after that. */
     private LocalDateTime createdAt;

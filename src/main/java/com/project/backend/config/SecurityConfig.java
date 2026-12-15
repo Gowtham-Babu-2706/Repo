@@ -4,6 +4,7 @@ import com.project.backend.OauthGithub.OAuthSuccessHandler;
 import com.project.backend.security.JwtAuthenticationFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -44,6 +45,8 @@ public class SecurityConfig {
                         .requestMatchers("/api/v3/repo/public").permitAll()
                         .requestMatchers("/api/v3/likes/getRepoLikes/**").permitAll()
                         .requestMatchers("/api/v3/likes/status/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v3/repos/*/comments").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v3/comment/*/reply").permitAll()
                         .requestMatchers("/oauth2/**").permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                         .anyRequest().authenticated()
@@ -57,8 +60,16 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of("http://localhost:5173", "https://repospec.vercel.app/", "https://repospec.netlify.app/"));
-        configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        configuration.setAllowedOrigins(List.of(
+                "http://localhost:5173",
+                "http://localhost:3000",
+                "https://repospec.vercel.app",
+                "https://repospec.vercel.app/",
+                "https://repospec.netlify.app",
+                "https://repospec.netlify.app/",
+                "https://repospec.freedynamicdns.net"
+        ));
+        configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
         configuration.setAllowedHeaders(List.of("*"));
         configuration.setAllowCredentials(true);
 
